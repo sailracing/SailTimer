@@ -23,7 +23,7 @@ int main()
     {
         now = GetMilliseconds();
 
-        Debounce_Update(now);
+        Debounce_Update(i2c_file, now);
 
         if(SwitchPressed(MODE_SWITCH))
         {

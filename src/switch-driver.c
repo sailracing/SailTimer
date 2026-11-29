@@ -18,7 +18,6 @@ void Debounce_Init(uint32_t now)
 void Debounce_Update(int i2c_file, uint32_t nowMs)
 {
     unsigned char switch_value;
-    uint8_t gpioB = MCP23017_ReadGPIOB();
     bool raw[NUM_SWITCHES];
 
     if (read_switches(i2c_file, &switch_value) < 0)
@@ -27,9 +26,9 @@ void Debounce_Update(int i2c_file, uint32_t nowMs)
         return;
     }
 
-    raw[0] = !(switch_value & (1 << 7));   // GPB7
-    raw[1] = !(switch_value & (1 << 6));   // GPB6
-    raw[2] = !(switch_value & (1 << 5));   // GPB5
+    raw[0] = !(switch_value & MODE_SWITCH);     // GPB0
+    raw[1] = !(switch_value & HORN_SWITCH);     // GPB1
+    raw[2] = !(switch_value & BUZZER_SWITCH);   // GPB2
 
     for(int i = 0; i < NUM_SWITCHES; i++)
     {

@@ -51,3 +51,15 @@ add_executable(i2c-utils-test
 target_include_directories(i2c-utils-test PRIVATE
     ${PROJECT_SOURCE_DIR}/include
 )
+
+# Switch driver test executable
+add_executable(switch-driver-test
+    src/switch-driver-test.c
+    src/switch-driver.c
+    src/i2c-utils.c
+    src/i2c-driver.c
+)
+
+target_include_directories(switch-driver-test PRIVATE
+    ${PROJECT_SOURCE_DIR}/include
+)
