@@ -39,6 +39,8 @@ void Debounce_Update(int i2c_file, uint32_t nowMs)
         return;
     }
 
+    fprintf(stdout, "Switch value read: 0x%02X\r", switch_value);
+
     raw[0] = !(switch_value & MODE_SWITCH);     // GPB0
     raw[1] = !(switch_value & HORN_SWITCH);     // GPB1
     raw[2] = !(switch_value & BUZZER_SWITCH);   // GPB2

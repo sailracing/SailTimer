@@ -28,17 +28,17 @@ int main()
 
         if(SwitchPressed(MODE_SWITCH))
         {
-            printf("Mode Switch pressed\n");
+            fprintf(stdout, "Mode Switch pressed\n");
         }
 
         if(SwitchPressed(HORN_SWITCH))
         {
-            printf("Horn Switch pressed\n");
+            fprintf(stdout, "Horn Switch pressed\n");
         }
 
         if(SwitchPressed(BUZZER_SWITCH))
         {
-            printf("Buzzer Switch pressed\n");
+            fprintf(stdout, "Buzzer Switch pressed\n");
         }
 
         // Other application processing here
