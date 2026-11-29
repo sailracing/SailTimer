@@ -1,5 +1,6 @@
 #include <switch-driver.h>
 #include <stdint.h>
+#include <time.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <i2c-driver.h>

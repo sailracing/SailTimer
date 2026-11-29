@@ -18,3 +18,8 @@ typedef struct
 
 } Debounce_t;
 
+void Debounce_Init(uint32_t now);
+void Debounce_Update(int i2c_file, uint32_t nowMs);
+bool SwitchIsPressed(uint8_t sw);
+bool SwitchPressed(uint8_t sw);
+bool SwitchReleased(uint8_t sw);
