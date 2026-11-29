@@ -4,9 +4,13 @@
 #define NUM_SWITCHES        3
 #define DEBOUNCE_MS         25
 
-#define MODE_SWITCH        1
-#define HORN_SWITCH        2
-#define BUZZER_SWITCH      4
+#define MODE_SWITCH_MASK        1
+#define HORN_SWITCH_MASK        2
+#define BUZZER_SWITCH_MASK      4
+
+#define MODE_SWITCH     0
+#define HORN_SWITCH     1
+#define BUZZER_SWITCH   2
 
 typedef struct
 {
