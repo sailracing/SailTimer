@@ -119,3 +119,40 @@ int buzzer(int i2c_file, unsigned char buzzer_command)
 
     return 0;
 }
+
+int read_switches(int i2c_file, unsigned char *switch_values)
+{
+    unsigned char buffer[60] = {0};
+    int result;
+
+    buffer[0] = 0x13; // address of GPIO B data register
+
+    result = write_bytes(i2c_file, buffer, 1);
+    if (result < 0)
+    {
+        fprintf(stderr, "Failed to write to read GPIO B.\n");
+        return -1;
+    }
+
+    result = read_bytes(i2c_file, buffer, 1);
+    if (result < 0)
+    {
+        fprintf(stderr, "Failed to read from GPIO B.\n");
+        return -1;
+    }
+
+    *switch_values = buffer[0] >> 5; // shift the top three bits down to the bottom three bits
+
+    return 0;
+}
+
+int close_io(int i2c_file)
+{
+    int result = close_device(i2c_file);
+    if (result < 0)
+    {
+        fprintf(stderr, "Failed to close I2C device.\n");
+        return -1;
+    }
+    return 0;
+}

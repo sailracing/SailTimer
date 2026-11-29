@@ -7,3 +7,5 @@
 int init_io(int *i2c_file);
 int horn(int i2c_file, unsigned char horn_command);
 int buzzer(int i2c_file, unsigned char buzzer_command);
+int read_switches(int i2c_file, unsigned char *switch_values);
+int close_io(int i2c_file);
