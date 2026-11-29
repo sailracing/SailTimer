@@ -1,5 +1,6 @@
 #include <switch-driver.h>
 #include <stdint.h>
+#include <stdio.h>
 #include <time.h>
 
 Debounce_t switches[NUM_SWITCHES];
