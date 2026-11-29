@@ -2,6 +2,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <time.h>
+#include <i2c-utils.h>
 
 Debounce_t switches[NUM_SWITCHES];
 
