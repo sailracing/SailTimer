@@ -2,7 +2,6 @@
     "current mode":1,
     "mode dictionary":[
         {
-            "mode number":1,
             "rule":"26",
             "length":"6:00",
             "alert":"60",
@@ -51,7 +50,6 @@
             ]
         },
         {
-            "mode number":2,
             "rule":"26",
             "length":"5:00",
             "alert":"NONE",
