@@ -21,8 +21,6 @@ int init_display(struct RGBLedMatrix *matrix)
 
     offscreen_canvas = led_matrix_create_offscreen_canvas(matrix);
 
-    led_canvas_get_size(offscreen_canvas, &width, &height);
-
     return 0;
 }
 
