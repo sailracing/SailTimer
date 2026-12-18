@@ -10,7 +10,7 @@ int main(void) {
     cJSON *json = NULL;
     ModeInfo modeInfo;
 
-    result = parseModeLibrary(json, "../mode-files/mode-library.json");
+    result = parseModeLibrary(&json, "../mode-files/mode-library.json");
     if (result != 0) {
         fprintf(stderr, "Failed to parse mode library.\n");
         return 1;

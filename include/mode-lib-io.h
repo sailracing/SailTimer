@@ -18,7 +18,7 @@ typedef struct {
     ModeEvent events[50];
 } ModeInfo;
 
-int parseModeLibrary(cJSON *json, char *modeName);
+int parseModeLibrary(cJSON **json, char *modeName);
 
 int getCurrentMode(cJSON *json, int *currentMode);
 

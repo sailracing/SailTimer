@@ -5,7 +5,7 @@
 #include <cJSON.h>
 #include <mode-lib-io.h>
 
-int parseModeLibrary(cJSON *json, char *modeName) {
+int parseModeLibrary(cJSON **json, char *modeName) {
     // Read the JSON file into a string
     char *json_string = read_text_file(modeName);
     if (json_string == NULL) {
@@ -14,8 +14,8 @@ int parseModeLibrary(cJSON *json, char *modeName) {
     }
 
     // Parse the JSON string
-    json = cJSON_Parse(json_string);
-    if (json == NULL) {
+    *json = cJSON_Parse(json_string);
+    if (*json == NULL) {
         fprintf(stderr, "Failed to parse JSON.\n");
         free(json_string);
         return 1;
