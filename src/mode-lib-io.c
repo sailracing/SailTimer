@@ -82,12 +82,6 @@ int getModeInfo(cJSON *json, int modeIndex, ModeInfo *modeInfo)
 
 int getModeEvents(cJSON *modeInfo, ModeEvent *events, int *numEvents)
 {
-    cJSON *eventsArray = cJSON_GetObjectItemCaseSensitive(modeInfo, "events");
-    if (!cJSON_IsArray(eventsArray))
-    {
-        return -1;      // field missing or wrong type
-    }
-
     int count = cJSON_GetArraySize(eventsArray);
     if (count > 50) {
         count = 50; // Limit to 50 events
@@ -98,6 +92,7 @@ int getModeEvents(cJSON *modeInfo, ModeEvent *events, int *numEvents)
         cJSON *eventItem = cJSON_GetArrayItem(eventsArray, i);
         if (!cJSON_IsObject(eventItem))
         {
+            fprintf(stderr, "Failed to get event at index %d.\n", i);  
             return -1; // field missing or wrong type
         }
 
@@ -111,6 +106,7 @@ int getModeEvents(cJSON *modeInfo, ModeEvent *events, int *numEvents)
         if (!cJSON_IsString(line1) || !cJSON_IsString(line2) || !cJSON_IsNumber(time) ||
             !cJSON_IsNumber(type) || !cJSON_IsNumber(duration) || !cJSON_IsNumber(repeat))
         {
+            fprintf(stderr, "Failed to get event fields at index %d.\n", i);
             return -1; // field missing or wrong type
         }
 
