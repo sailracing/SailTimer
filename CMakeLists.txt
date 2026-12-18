@@ -67,6 +67,7 @@ target_include_directories(switch-driver-test PRIVATE
 add_executable(mode-lib-io-test
     src/mode-lib-io-test.c
     src/mode-lib-io.c
+    src/read-text.c
     )
 
 target_include_directories(mode-lib-io-test PRIVATE
