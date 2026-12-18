@@ -82,14 +82,14 @@ int getModeInfo(cJSON *json, int modeIndex, ModeInfo *modeInfo)
 
 int getModeEvents(cJSON *modeInfo, ModeEvent *events, int *numEvents)
 {
-    int count = cJSON_GetArraySize(eventsArray);
+    int count = cJSON_GetArraySize(modeInfo);
     if (count > 50) {
         count = 50; // Limit to 50 events
     }
 
     for (int i = 0; i < count; i++)
     {
-        cJSON *eventItem = cJSON_GetArrayItem(eventsArray, i);
+        cJSON *eventItem = cJSON_GetArrayItem(modeInfo, i);
         if (!cJSON_IsObject(eventItem))
         {
             fprintf(stderr, "Failed to get event at index %d.\n", i);  
