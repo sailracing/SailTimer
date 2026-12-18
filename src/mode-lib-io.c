@@ -42,12 +42,13 @@ int getModeInfo(cJSON *json, int modeIndex, ModeInfo *modeInfo)
     cJSON *modes = cJSON_GetObjectItemCaseSensitive(json, "mode dictionary");
     if (!cJSON_IsArray(modes))
     {
+        fprintf(stderr, "Failed to get mode dictionary.\n");
         return -1;      // field missing or wrong type
     }
 
     cJSON *mode = cJSON_GetArrayItem(modes, modeIndex - 1);
     if (!cJSON_IsObject(mode))
-    {
+        fprintf(stderr, "Failed to get mode at index %d.\n", modeIndex);
         return -1;      // field missing or wrong type
     }
 
@@ -63,12 +64,14 @@ int getModeInfo(cJSON *json, int modeIndex, ModeInfo *modeInfo)
     cJSON *eventsArray = cJSON_GetObjectItemCaseSensitive(mode, "events");
     if (!cJSON_IsArray(eventsArray))
     {
+        fprintf(stderr, "Failed to get events array for mode at index %d.\n", modeIndex);
         return -1;      // field missing or wrong type
     }
 
     int result = getModeEvents(eventsArray, modeInfo->events, &modeInfo->numEvents);
     if (result != 0)
     {
+        fprintf(stderr, "Failed to get mode events for mode at index %d.\n", modeIndex);
         return result;  // propagate error from getModeEvents
     }
 

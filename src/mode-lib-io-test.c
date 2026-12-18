@@ -23,6 +23,8 @@ int main(void) {
         return 1;
     }
 
+    printf("Current mode: %d\n", currentMode);
+
     result = getModeInfo(json, currentMode, &modeInfo);
     if (result != 0) {
         fprintf(stderr, "Failed to get mode info.\n");
