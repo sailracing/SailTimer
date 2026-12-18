@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <stderr.h>
 #include <read-text.h>
 #include <cJSON.h>
 #include <mode-lib-io.h>
