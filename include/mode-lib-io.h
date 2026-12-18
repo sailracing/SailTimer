@@ -24,4 +24,4 @@ int getCurrentMode(cJSON *json, int *currentMode);
 
 int getModeInfo(cJSON *json, int modeIndex, ModeInfo *modeInfo);
 
-int getModeEvents(cJSON *json, cJSON *modeInfo, ModeEvent *events, int *numEvents);
+int getModeEvents(cJSON *modeInfo, ModeEvent *events, int *numEvents);

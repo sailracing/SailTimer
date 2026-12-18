@@ -51,10 +51,14 @@ int getModeInfo(cJSON *json, int modeIndex, ModeInfo *modeInfo)
         return -1;      // field missing or wrong type
     }
 
-    modeInfo->rule = cJSON_GetObjectItemCaseSensitive(mode, "rule")->valuestring;
-    modeInfo->length = cJSON_GetObjectItemCaseSensitive(mode, "length")->valuestring;
-    modeInfo->alert = cJSON_GetObjectItemCaseSensitive(mode, "alert")->valuestring;
-    modeInfo->rolling = cJSON_GetObjectItemCaseSensitive(mode, "rolling")->valuestring;
+    strncpy(modeInfo->rule, cJSON_GetObjectItemCaseSensitive(mode, "rule")->valuestring, sizeof(modeInfo->rule) - 1);
+    modeInfo->rule[sizeof(modeInfo->rule) - 1] = '\0';
+    strncpy(modeInfo->length, cJSON_GetObjectItemCaseSensitive(mode, "length")->valuestring, sizeof(modeInfo->length) - 1);
+    modeInfo->length[sizeof(modeInfo->length) - 1] = '\0';
+    strncpy(modeInfo->alert, cJSON_GetObjectItemCaseSensitive(mode, "alert")->valuestring, sizeof(modeInfo->alert) - 1);
+    modeInfo->alert[sizeof(modeInfo->alert) - 1] = '\0';
+    strncpy(modeInfo->rolling, cJSON_GetObjectItemCaseSensitive(mode, "rolling")->valuestring, sizeof(modeInfo->rolling) - 1);
+    modeInfo->rolling[sizeof(modeInfo->rolling) - 1] = '\0';
 
     cJSON *eventsArray = cJSON_GetObjectItemCaseSensitive(mode, "events");
     if (!cJSON_IsArray(eventsArray))
@@ -71,7 +75,7 @@ int getModeInfo(cJSON *json, int modeIndex, ModeInfo *modeInfo)
     return 0;
 }
 
-int getModeEvents(cJSON *json, cJSON *modeInfo, ModeEvent *events, int *numEvents)
+int getModeEvents(cJSON *modeInfo, ModeEvent *events, int *numEvents)
 {
     cJSON *eventsArray = cJSON_GetObjectItemCaseSensitive(modeInfo, "events");
     if (!cJSON_IsArray(eventsArray))
