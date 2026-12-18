@@ -71,5 +71,10 @@ add_executable(mode-lib-io-test
 
 target_include_directories(mode-lib-io-test PRIVATE
     ${PROJECT_SOURCE_DIR}/include
+    ${CJSON_INCLUDE_DIRS}
+)
+
+target_link_libraries(mode-lib-io-test  PRIVATE
     ${CJSON_LIBRARIES}
 )
+
