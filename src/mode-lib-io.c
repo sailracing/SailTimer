@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stderr.h>
 #include <read-text.h>
 #include <cJSON.h>
 #include <mode-lib-io.h>
@@ -29,6 +30,7 @@ int getCurrentMode(cJSON *json, int *currentMode)
     cJSON *mode = cJSON_GetObjectItemCaseSensitive(json, "current mode");
     if (!cJSON_IsNumber(mode))
     {
+        fprintf(stderr, "Failed to get current mode.\n");
         return -1;      // field missing or wrong type
     }
 
@@ -48,6 +50,7 @@ int getModeInfo(cJSON *json, int modeIndex, ModeInfo *modeInfo)
 
     cJSON *mode = cJSON_GetArrayItem(modes, modeIndex - 1);
     if (!cJSON_IsObject(mode))
+    {
         fprintf(stderr, "Failed to get mode at index %d.\n", modeIndex);
         return -1;      // field missing or wrong type
     }
