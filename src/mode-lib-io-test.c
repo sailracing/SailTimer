@@ -33,7 +33,7 @@ int main(void) {
 
     printf("Current mode: %d\n", currentMode);
     printf("Mode rule: %s\n", modeInfo.rule);
-    printf("Mode length: %d\n", modeInfo.length);
+    printf("Mode length: %s\n", modeInfo.length);
     printf("Mode alert: %s\n", modeInfo.alert);
     printf("Mode rolling: %s\n", modeInfo.rolling);
     printf("Number of events: %d\n", modeInfo.numEvents);
