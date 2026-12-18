@@ -22,6 +22,6 @@ int parseModeLibrary(cJSON *json, char *modeName);
 
 int getCurrentMode(cJSON *json, int *currentMode);
 
-int getModeInfo(cJSON *json, int modeIndex, cJSON **modeInfo);
+int getModeInfo(cJSON *json, int modeIndex, ModeInfo *modeInfo);
 
-int getModeEvents(cJSON *json, cJSON *modeInfo, ModeEvents *events, int *numEvents);
+int getModeEvents(cJSON *json, cJSON *modeInfo, ModeEvent *events, int *numEvents);
