@@ -63,3 +63,12 @@ add_executable(switch-driver-test
 target_include_directories(switch-driver-test PRIVATE
     ${PROJECT_SOURCE_DIR}/include
 )
+
+add_executable(mode-lib-io-test
+    src/mode-lib-io-test.c
+    src/mode-lib-io.c
+    )
+
+target_include_directories(mode-lib-io-test PRIVATE
+    ${PROJECT_SOURCE_DIR}/include
+)

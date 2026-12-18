@@ -115,4 +115,6 @@ int getModeEvents(cJSON *json, cJSON *modeInfo, ModeEvent *events, int *numEvent
         events[i].repeat = repeat->valueint;
     }
 
-    *numEvents
+    *numEvents = count;
+    return 0;
+}
