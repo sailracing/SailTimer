@@ -90,6 +90,6 @@ target_include_directories(display-utils-test PRIVATE
 )
 
 target_link_libraries(display-utils-test PRIVATE
-    ${PROJECT_SOURCE_DIR}/../rpi-rgb-led-matrix/lib
+    ${PROJECT_SOURCE_DIR}/../rpi-rgb-led-matrix/lib/led-matrix-c
 )
 
