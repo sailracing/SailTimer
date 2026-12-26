@@ -89,10 +89,10 @@ target_include_directories(display-utils-test PRIVATE
     ${PROJECT_SOURCE_DIR}/../rpi-rgb-led-matrix/include
 )
 
-file(GLOB MATRIX_LIBS
-    "${PROJECT_SOURCE_DIR}/../rpi-rgb-led-matrix/lib/led-matrix-c.o"
+target_link_directories(display-utils-test PRIVATE
+    ${PROJECT_SOURCE_DIR}/../rpi-rgb-led-matrix/lib
 )
 
 target_link_libraries(display-utils-test PRIVATE
-    ${MATRIX_LIBS}
+    led-matrix-c
 )
