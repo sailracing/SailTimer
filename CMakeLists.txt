@@ -93,6 +93,8 @@ target_link_directories(display-utils-test PRIVATE
     ${PROJECT_SOURCE_DIR}/../rpi-rgb-led-matrix/lib
 )
 
+add_subdirectory(../rpi-rgb-led-matrix)
+
 target_link_libraries(display-utils-test PRIVATE
-    led-matrix-c
+    rgbmatrix
 )
