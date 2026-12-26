@@ -22,15 +22,19 @@ int main() {
     int x = 0;
     int y = 0;
 
+    y = text_font->baseline;
+
     draw_text(matrix, text_font, x, y, 255, 255, 0, "Hello", 0);
-    y += text_font_height(text_font);
+    y += height_font(text_font);
 
     draw_text(matrix, text_font, x, y, 255, 255, 0, "World", 0);
-    y += text_font_height(text_font);
+    y += height_font(text_font);
 
     draw_text(matrix, clock_font, x, y, 255, 0, 0, "12:34", 0);
 
     sleep(10);
+
+    led_canvas_clear(matrix);
 
     if(close_fonts(text_font, clock_font) != 0) {
         fprintf(stderr, "Failed to close fonts\n");
