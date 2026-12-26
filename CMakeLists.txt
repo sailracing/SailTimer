@@ -8,7 +8,9 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 # Find cJSON installed from apt
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(CJSON REQUIRED libcjson)
-find_library(RGBMATRIX REQUIRED rgbmatrix)
+
+#find rgbmatrix lib
+find_library(RGBMATRIX rgbmatrix)
 
 # Executable
 add_executable(json-test
