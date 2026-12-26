@@ -27,6 +27,10 @@ int main() {
       return 1;
     }
 
+    led_canvas_fill(canvas, 255, 0, 0);
+
+    sleep(1);
+
     struct LedFont *text_font;
     text_font = load_font("../font/5x7.bdf");
     if (text_font == NULL){ 
@@ -34,6 +38,10 @@ int main() {
         return 1;
     }
 
+    led_canvas_fill(canvas, 0, 255, 0);
+
+    sleep(1);
+    
     struct LedFont *clock_font;
     clock_font = load_font("../font/spleen-12x24.bdf");
     if (clock_font == NULL){ 
@@ -41,9 +49,15 @@ int main() {
         return 1;
     }
 
+    led_canvas_fill(canvas, 0, 0, 255);
+
+    sleep(1);
+
     int x = 0;
     int y = 0;
 
+    led_canvas_fill(canvas, 0, 0, 0);
+    
     draw_text(canvas, text_font, x, y + baseline_font(text_font), 255, 255, 0, "Hello", 0);
     y += height_font(text_font);
 
@@ -53,6 +67,10 @@ int main() {
     draw_text(canvas, clock_font, x, y + baseline_font(clock_font), 255, 0, 0, "12:34", 0);
 
     sleep(10);
+
+    led_canvas_fill(canvas, 0, 255, 255);
+
+    sleep(1);
 
     led_canvas_clear(canvas);
 
