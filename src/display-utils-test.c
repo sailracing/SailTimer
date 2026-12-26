@@ -43,7 +43,7 @@ int main() {
     sleep(1);
     
     struct LedFont *clock_font;
-    clock_font = load_font("../font/spleen-12x24.bdf");
+    clock_font = load_font("../font/xspleen-12x24.bdf");
     if (clock_font == NULL){ 
         fprintf(stderr, "Failed to load font from %s\n", "../font/spleen-12x24.bdf");
         return 1;
@@ -65,10 +65,10 @@ int main() {
     fprintf(stderr, "height %d\n", height_font(clock_font));
     
     draw_text(canvas, text_font, x, y + baseline_font(text_font), 255, 255, 0, "Hello", 0);
-    y += height_font(text_font);
+//    y += height_font(text_font);
 
     draw_text(canvas, text_font, x, y + baseline_font(text_font), 255, 255, 0, "World", 0);
-    y += height_font(text_font);
+//    y += height_font(text_font);
 
     draw_text(canvas, clock_font, x, y + baseline_font(clock_font), 255, 0, 0, "12:34", 0);
 
