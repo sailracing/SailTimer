@@ -20,7 +20,7 @@ int main() {
         return 1;
     }
      
-    struct Canvas *canvas;
+    struct LedCanvas *canvas;
     canvas = led_matrix_get_canvas(matrix);
     if (canvas == NULL){
       fprintf(stderr, "Failed to get canvas\n");
