@@ -32,9 +32,11 @@ int main() {
     sleep(1);
 
     struct LedFont *text_font;
-    text_font = load_font("../font/5x7.bdf");
+    text_font = NULL;
+    text_font = load_font("../fonts/5x7.bdf");
     if (text_font == NULL){ 
         fprintf(stderr, "Failed to load font from %s\n", "../font/5x7.bdf");
+        led_matrix_delete(matrix);
         return 1;
     }
 
@@ -43,9 +45,11 @@ int main() {
     sleep(1);
     
     struct LedFont *clock_font;
-    clock_font = load_font("../font/xspleen-12x24.bdf");
+    clock_font = NULL;
+    clock_font = load_font("../fonts/spleen-12x24.bdf");
     if (clock_font == NULL){ 
         fprintf(stderr, "Failed to load font from %s\n", "../font/spleen-12x24.bdf");
+        led_matrix_delete(matrix);
         return 1;
     }
 
