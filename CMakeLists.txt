@@ -8,6 +8,7 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 # Find cJSON installed from apt
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(CJSON REQUIRED libcjson)
+find_library(RGBMATRIX REQUIRED rgbmatrix)
 
 # Executable
 add_executable(json-test
@@ -93,8 +94,6 @@ target_link_directories(display-utils-test PRIVATE
     ${PROJECT_SOURCE_DIR}/../rpi-rgb-led-matrix/lib
 )
 
-add_subdirectory(../rpi-rgb-led-matrix)
-
 target_link_libraries(display-utils-test PRIVATE
-    rgbmatrix
+    ${RGBMATRIX_LIBRARIES}
 )
