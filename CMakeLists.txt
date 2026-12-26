@@ -86,10 +86,10 @@ add_executable(display-utils-test
 
 target_include_directories(display-utils-test PRIVATE
     ${PROJECT_SOURCE_DIR}/include
-    ${PROJECT_SOURCE_DIR}../../rpi-rgb-led-matrix/include
+    ${PROJECT_SOURCE_DIR}/../../rpi-rgb-led-matrix/include
 )
 
 target_link_libraries(display-utils-test PRIVATE
-    ${PROJECT_SOURCE_DIR}../../rpi-rgb-led-matrix/lib
+    ${PROJECT_SOURCE_DIR}/../../rpi-rgb-led-matrix/lib
 )
 
