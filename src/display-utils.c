@@ -3,7 +3,7 @@
 #include <string.h>
 #include <unistd.h>
 
-int init_display(struct LedCanvas *canvas)
+int init_display(struct LedCanvas **canvas)
 {
 
     struct RGBLedMatrixOptions options;   
@@ -20,8 +20,8 @@ int init_display(struct LedCanvas *canvas)
         return 1;
     }
         
-    canvas = led_matrix_get_canvas(matrix);
-    if (canvas == NULL){
+    *canvas = led_matrix_get_canvas(matrix);
+    if (*canvas == NULL){
       fprintf(stderr, "Failed to get canvas\n");
       return 1;
     }

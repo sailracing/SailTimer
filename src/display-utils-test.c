@@ -6,7 +6,7 @@
 
 int main() {
 
-    struct LedCanvas matrix;
+    struct LedCanvas *matrix;
     if (init_display(&matrix) != 0) {
         fprintf(stderr, "Failed to initialize display\n");
         return 1;
@@ -22,12 +22,12 @@ int main() {
     int x = 0;
     int y = 0;
 
-    draw_text(&matrix, text_font, "Hello", x, y);
+    draw_text(matrix, text_font, "Hello", x, y);
     y += test_font_height(text_font);
-    draw_text(&matrix, text_font, "World", x, y);
+    draw_text(matrix, text_font, "World", x, y);
     y += test_font_height(text_font);
 
-    draw_text(&matrix, clock_font, "12:34", x, y);
+    draw_text(matrix, clock_font, "12:34", x, y);
 
     sleep(10);
 

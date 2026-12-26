@@ -1,6 +1,6 @@
 #include <led-matrix-c.h>
 
-int init_display(struct RGBLedMatrix *matrix);
+int init_display(struct LedCanvas **matrix);
 
 int init_fonts(struct LedFont **text_font, struct LedFont **clock_font);
 
