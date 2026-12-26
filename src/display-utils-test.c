@@ -1,4 +1,4 @@
-#include "display-utils.h"
+#include <display-utils.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -6,38 +6,59 @@
 
 int main() {
 
-    struct LedCanvas *matrix;
-    if (init_display(&matrix) != 0) {
-        fprintf(stderr, "Failed to initialize display\n");
+    struct RGBLedMatrixOptions options;   
+    memset(&options, 0, sizeof(options));
+    options.rows = 32;
+    options.cols = 64;
+    options.chain_length = 1;
+    options.pwm_bits = 1;
+
+    struct RGBLedMatrix *matrix;
+    matrix = led_matrix_create_from_options(&options, NULL, NULL);
+    if (matrix == NULL) {
+        fprintf(stderr, "Failed to create LED matrix\n");
         return 1;
     }
-    
-    struct LedFont *text_font;
-    struct LedFont *clock_font;
-    if (init_fonts(&text_font, &clock_font) != 0) {
-        fprintf(stderr, "Failed to initialize fonts\n");
+     
+    struct Canvas *canvas;
+    canvas = led_matrix_get_canvas(matrix);
+    if (canvas == NULL){
+      fprintf(stderr, "Failed to get canvas\n");
+      return 1;
+    }
+
+    struct Font *text_font;
+    text_font = load_font("../font/5x7.bdf");
+    if (text_font == NULL){ 
+        fprintf(stderr, "Failed to load font from %s\n", "../font/5x7.bdf");
+        return 1;
+    }
+
+    struct Font *clock_font;
+    clock_font = load_font("../font/spleen-12x24.bdf");
+    if (clock_font == NULL){ 
+        fprintf(stderr, "Failed to load font from %s\n", "../font/spleen-12x24.bdf");
         return 1;
     }
 
     int x = 0;
     int y = 0;
 
-    draw_text(matrix, text_font, x, y + baseline_font(text_font), 255, 255, 0, "Hello", 0);
+    draw_text(canvas, text_font, x, y + baseline_font(text_font), 255, 255, 0, "Hello", 0);
     y += height_font(text_font);
 
-    draw_text(matrix, text_font, x, y + baseline_font(text_font), 255, 255, 0, "World", 0);
+    draw_text(canvas, text_font, x, y + baseline_font(text_font), 255, 255, 0, "World", 0);
     y += height_font(text_font);
 
-    draw_text(matrix, clock_font, x, y + baseline_font(clock_font), 255, 0, 0, "12:34", 0);
+    draw_text(canvas, clock_font, x, y + baseline_font(clock_font), 255, 0, 0, "12:34", 0);
 
     sleep(10);
 
-    clear_display(matrix);
+    led_canvas_clear(canvas);
 
-    if(close_fonts(text_font, clock_font) != 0) {
-        fprintf(stderr, "Failed to close fonts\n");
-        return 1;
-    }
+    delete_font(text_font);
+    delete_font(clock_font);
 
-    return 0;
+    led_matrix_delete(matrix);
+
 }
