@@ -3,75 +3,59 @@
 #include <string.h>
 #include <unistd.h>
 
-int init_display(struct RGBLedMatrix *matrix)
+int init_display(struct LedCanvas *canvas)
 {
 
-    struct RGBLedMatrixOptions options;
-    struct LedCanvas *offscreen_canvas;
-    
+    struct RGBLedMatrixOptions options;   
     memset(&options, 0, sizeof(options));
     options.rows = 32;
     options.cols = 64;
     options.chain_length = 1;
     options.pwm_bits = 1;
 
+    struct RGBLedMatrix *matrix;
     matrix = led_matrix_create_from_options(&options, NULL, NULL);
-    if (matrix == NULL)
+    if (matrix == NULL) {
+        fprintf(stderr, "Failed to create LED matrix\n");
         return 1;
-
-    offscreen_canvas = led_matrix_create_offscreen_canvas(matrix);
+    }
+        
+    canvas = led_matrix_get_canvas(matrix);
+    if (canvas == NULL){
+      fprintf(stderr, "Failed to get canvas\n");
+      return 1;
+    }
 
     return 0;
 }
 
-int main(int argc, char **argv) {
-  struct RGBLedMatrixOptions options;
-  struct RGBLedMatrix *matrix;
-  struct LedCanvas *offscreen_canvas;
-  int width, height;
-  int x, y, i;
-
-  memset(&options, 0, sizeof(options));
-  options.rows = 32;
-  options.cols = 64;
-  options.chain_length = 1;
-
-  /* This supports all the led commandline options. Try --led-help */
-  matrix = led_matrix_create_from_options(&options, &argc, &argv);
-  if (matrix == NULL)
+int init_fonts(struct LedFont **text_font, struct LedFont **clock_font) {
+  *text_font = load_font("../font/5x7.bdf");
+  if (*text_font == NULL){ 
+    fprintf(stderr, "Failed to load font from %s\n", "../font/5x7.bdf");
     return 1;
-
-  /* Let's do an example with double-buffering. We create one extra
-   * buffer onto which we draw, which is then swapped on each refresh.
-   * This is typically a good approach for animations and such.
-   */
-  offscreen_canvas = led_matrix_create_offscreen_canvas(matrix);
-
-  led_canvas_get_size(offscreen_canvas, &width, &height);
-
-  fprintf(stderr, "Size: %dx%d. Hardware gpio mapping: %s\n",
-          width, height, options.hardware_mapping);
-
-  for (i = 0; i < 1000; ++i) {
-    for (y = 0; y < height; ++y) {
-      for (x = 0; x < width; ++x) {
-        led_canvas_set_pixel(offscreen_canvas, x, y, i & 0xff, x, y);
-      }
-    }
-
-    /* Now, we swap the canvas. We give swap_on_vsync the buffer we
-     * just have drawn into, and wait until the next vsync happens.
-     * we get back the unused buffer to which we'll draw in the next
-     * iteration.
-     */
-    offscreen_canvas = led_matrix_swap_on_vsync(matrix, offscreen_canvas);
   }
 
-  /*
-   * Make sure to always call led_matrix_delete() in the end to reset the
-   * display. Installing signal handlers for defined exit is a good idea.
-   */
-  led_matrix_delete(matrix);
+  *clock_font = load_font("../font/spleen-12x24.bdf");
+  if (*clock_font == NULL){ 
+    fprintf(stderr, "Failed to load font from %s\n", "../font/spleen-12x24.bdf");
+    return 1;
+  }
 
+  return 0;
+}
+
+int close_fonts(struct LedFont *text_font, struct LedFont *clock_font) {
+  if (text_font) {
+    delete_font(text_font);
+  }
+  if (clock_font) {
+    delete_font(clock_font);
+  }
+  return 0;
+}
+
+int clear_display(struct LedCanvas *canvas) {
+  led_matrix_clear_canvas(canvas);
   return 0;
 }

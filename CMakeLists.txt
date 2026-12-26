@@ -79,3 +79,16 @@ target_link_libraries(mode-lib-io-test  PRIVATE
     ${CJSON_LIBRARIES}
 )
 
+add_executable(display-utils-test
+    src/display-utils-test.c
+    src/display-utils.c
+)
+
+target_include_directories(display-utils-test PRIVATE
+    ${PROJECT_SOURCE_DIR}/include
+    ${PROJECT_SOURCE_DIR}/../../rpi-rgb-led-matrix/include
+)
+
+target_link_libraries(display-utils-test PRIVATE
+    ${PROJECT_SOURCE_DIR}/../../rpi-rgb-led-matrix/lib
+)
