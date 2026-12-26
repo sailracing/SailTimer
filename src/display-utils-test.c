@@ -22,12 +22,13 @@ int main() {
     int x = 0;
     int y = 0;
 
-    draw_text(matrix, text_font, "Hello", x, y);
+    draw_text(matrix, text_font, x, y, 255, 255, 0, "Hello", 0);
     y += test_font_height(text_font);
-    draw_text(matrix, text_font, "World", x, y);
+    
+    draw_text(matrix, text_font, x, y, 255, 255, 0, "World", 0);
     y += test_font_height(text_font);
 
-    draw_text(matrix, clock_font, "12:34", x, y);
+    draw_text(matrix, clock_font, x, y, 255, 0, 0, "12:34", 0);
 
     sleep(10);
 
