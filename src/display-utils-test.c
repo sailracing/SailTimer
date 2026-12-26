@@ -24,12 +24,9 @@ int main() {
     canvas = led_matrix_get_canvas(matrix);
     if (canvas == NULL){
       fprintf(stderr, "Failed to get canvas\n");
+      led_matrix_delete(matrix);
       return 1;
     }
-
-    led_canvas_fill(canvas, 255, 0, 0);
-
-    sleep(1);
 
     struct LedFont *text_font;
     text_font = NULL;
@@ -40,22 +37,14 @@ int main() {
         return 1;
     }
 
-    led_canvas_fill(canvas, 0, 255, 0);
-
-    sleep(1);
-    
     struct LedFont *clock_font;
     clock_font = NULL;
-    clock_font = load_font("../fonts/spleen-12x24.bdf");
+    clock_font = load_font("../fonts/10x20.bdf");
     if (clock_font == NULL){ 
         fprintf(stderr, "Failed to load font from %s\n", "../font/spleen-12x24.bdf");
         led_matrix_delete(matrix);
         return 1;
     }
-
-    led_canvas_fill(canvas, 0, 0, 255);
-
-    sleep(1);
 
     int x = 0;
     int y = 0;
@@ -71,10 +60,6 @@ int main() {
     draw_text(canvas, clock_font, x, y + baseline_font(clock_font), 255, 0, 0, "12:34", 0);
 
     sleep(10);
-
-    led_canvas_fill(canvas, 0, 255, 255);
-
-    sleep(1);
 
     led_canvas_clear(canvas);
 
