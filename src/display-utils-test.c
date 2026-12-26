@@ -62,17 +62,11 @@ int main() {
 
     led_canvas_fill(canvas, 0, 0, 0);
 
-    fprintf(stderr, "baseline %d\n", baseline_font(text_font));
-    fprintf(stderr, "height %d\n", height_font(text_font));
-    
-    fprintf(stderr, "baseline %d\n", baseline_font(clock_font));
-    fprintf(stderr, "height %d\n", height_font(clock_font));
-    
     draw_text(canvas, text_font, x, y + baseline_font(text_font), 255, 255, 0, "Hello", 0);
-//    y += height_font(text_font);
+    y += height_font(text_font);
 
     draw_text(canvas, text_font, x, y + baseline_font(text_font), 255, 255, 0, "World", 0);
-//    y += height_font(text_font);
+    y += height_font(text_font);
 
     draw_text(canvas, clock_font, x, y + baseline_font(clock_font), 255, 0, 0, "12:34", 0);
 
