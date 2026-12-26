@@ -10,7 +10,7 @@ find_package(PkgConfig REQUIRED)
 pkg_check_modules(CJSON REQUIRED libcjson)
 
 #find rgbmatrix lib
-find_library(RGBMATRIX rgbmatrix)
+find_library(RGBMATRIX rgbmatrix-c)
 
 # Executable
 add_executable(json-test
