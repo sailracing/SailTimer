@@ -27,14 +27,14 @@ int main() {
       return 1;
     }
 
-    struct Font *text_font;
+    struct LedFont *text_font;
     text_font = load_font("../font/5x7.bdf");
     if (text_font == NULL){ 
         fprintf(stderr, "Failed to load font from %s\n", "../font/5x7.bdf");
         return 1;
     }
 
-    struct Font *clock_font;
+    struct LedFont *clock_font;
     clock_font = load_font("../font/spleen-12x24.bdf");
     if (clock_font == NULL){ 
         fprintf(stderr, "Failed to load font from %s\n", "../font/spleen-12x24.bdf");
