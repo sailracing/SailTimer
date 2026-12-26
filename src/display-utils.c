@@ -56,6 +56,6 @@ int close_fonts(struct LedFont *text_font, struct LedFont *clock_font) {
 }
 
 int clear_display(struct LedCanvas *canvas) {
-  led_matrix_clear_canvas(canvas);
+  led_canvas_clear(canvas);
   return 0;
 }

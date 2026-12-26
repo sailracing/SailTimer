@@ -32,7 +32,7 @@ int main() {
 
     sleep(10);
 
-    led_canvas_clear(matrix);
+    clear_display(matrix);
 
     if(close_fonts(text_font, clock_font) != 0) {
         fprintf(stderr, "Failed to close fonts\n");
