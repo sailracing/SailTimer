@@ -90,7 +90,9 @@ target_include_directories(display-utils-test PRIVATE
 )
 
 file(GLOB MATRIX_LIBS
-    "${PROJECT_SOURCE_DIR}/../rpi-rgb-led-matrix/lib/*.o"
+    "${PROJECT_SOURCE_DIR}/../rpi-rgb-led-matrix/lib/frame-sequence-c.o"
+    "${PROJECT_SOURCE_DIR}/../rpi-rgb-led-matrix/lib/content-streamer-c.o"
+    "${PROJECT_SOURCE_DIR}/../rpi-rgb-led-matrix/lib/led-matrix-c.o"
 )
 
 target_link_libraries(display-utils-test PRIVATE
