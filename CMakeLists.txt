@@ -9,8 +9,20 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(CJSON REQUIRED libcjson)
 
+# Find RGB installed from apt
+#find_package(PkgConfig REQUIRED)
+#pkg_check_modules(CJSON REQUIRED libcjson)
+
+# Find RGB matrix library
+find_library(RGBMATRIX_LIB
+    NAMES rgbmatrix
+    PATHS ${PROJECT_SOURCE_DIR}/../rpi-rgb-led-matrix/lib
+    NO_DEFAULT_PATH
+    REQUIRED
+)
+
 #find rgbmatrix lib
-find_library(RGBMATRIX rgbmatrix-c)
+#find_library(RGBMATRIX rgbmatrix-c)
 
 # Executable
 add_executable(json-test
@@ -92,10 +104,16 @@ target_include_directories(display-utils-test PRIVATE
     ${PROJECT_SOURCE_DIR}/../rpi-rgb-led-matrix/include
 )
 
-target_link_directories(display-utils-test PRIVATE
-    ${PROJECT_SOURCE_DIR}/../rpi-rgb-led-matrix/lib
+# Link RGB matrix library and dependencies
+target_link_libraries(display-utils-test PRIVATE
+    ${RGBMATRIX_LIB}
+    stdc++
 )
 
-target_link_libraries(display-utils-test PRIVATE
-    ${RGBMATRIX_LIBRARIES}
-)
+#target_link_directories(display-utils-test PRIVATE
+#    ${PROJECT_SOURCE_DIR}/../rpi-rgb-led-matrix/lib
+#)
+
+#target_link_libraries(display-utils-test PRIVATE
+#    ${RGBMATRIX_LIBRARIES}
+#)
