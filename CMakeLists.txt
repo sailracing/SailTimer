@@ -108,6 +108,9 @@ target_include_directories(display-utils-test PRIVATE
 target_link_libraries(display-utils-test PRIVATE
     ${RGBMATRIX_LIB}
     stdc++
+    pthread
+    m
+    rt
 )
 
 #target_link_directories(display-utils-test PRIVATE
