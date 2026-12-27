@@ -51,10 +51,10 @@ int main() {
 
     led_canvas_fill(canvas, 0, 0, 0);
 
-    draw_text(canvas, text_font, x, y + baseline_font(text_font), 255, 255, 0, "Hello", 0);
+    draw_text(canvas, text_font, x, y + baseline_font(text_font), 255, 255, 0, "XXXXXXXXXXXXX", 0);
     y += height_font(text_font);
 
-    draw_text(canvas, text_font, x, y + baseline_font(text_font), 255, 255, 0, "World", 0);
+    draw_text(canvas, text_font, x, y + baseline_font(text_font), 255, 255, 0, "XXXXXXXXXXXXX", 0);
     y += height_font(text_font);
 
     draw_text(canvas, clock_font, x, y + baseline_font(clock_font), 255, 0, 0, "12:34", 0);
