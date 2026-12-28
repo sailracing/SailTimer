@@ -10,6 +10,9 @@ void formatTime(unsigned int seconds, char *buffer, size_t bufferSize)
     unsigned int minutes = seconds / 60;
     unsigned int remainingSeconds = seconds % 60;
 
+    snprintf(buffer, bufferSize, "%u:%02u", minutes, remainingSeconds);
+
+/*
     if(minutes == 0)
     {
         snprintf(buffer, bufferSize, "%02u", remainingSeconds);
@@ -18,6 +21,7 @@ void formatTime(unsigned int seconds, char *buffer, size_t bufferSize)
     {
         snprintf(buffer, bufferSize, "%u:%02u", minutes, remainingSeconds);
     }
+ */
 }
 
 int main() {
