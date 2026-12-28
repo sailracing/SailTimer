@@ -62,15 +62,15 @@ int main() {
         return 1;
     }
 
-    uint32_t c = 'X';
-    int w, cw, tw;
+    uint32_t widest_char = 'X';
+    int char_width, text_width;
     int canvas_width, canvas_height;
     int x = 0;
     int y = 0;
 
     led_canvas_get_size(canvas, &canvas_width, &canvas_height);
     led_canvas_fill(canvas, 0, 0, 0);
-    cw = character_width_font(clock_font, c);
+    char_width = character_width_font(clock_font, widest_char);
 
     draw_text(canvas, text_font, x, y + baseline_font(text_font), 255, 255, 0, "CLASS FLAG UP", 0);
     y += height_font(text_font);
@@ -78,15 +78,15 @@ int main() {
     draw_text(canvas, text_font, x, y + baseline_font(text_font), 255, 255, 0, "AT 5:00", 0);
     y += height_font(text_font);
 
-    int cd = 360;
+    int current_time = 360;
     char buf[10];
 
-    while(cd >= 0) {
+    while(current_time >= 0) {
      
-        formatTime(cd, buf, sizeof(buf));
+        formatTime(current_time, buf, sizeof(buf));
      
-        tw = cw * strlen(buf);
-        x = (canvas_width - cw) / 2;
+        text_width = char_width * strlen(buf);
+        x = (canvas_width - text_width) / 2;
 
         led_canvas_subfill(canvas, 0, y, canvas_width, canvas_height - y, 0, 0, 0);
 
@@ -94,7 +94,7 @@ int main() {
 
         sleep(1);
 
-        cd--;
+        current_time--;
     
     }
 
