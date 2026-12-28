@@ -78,7 +78,7 @@ int main() {
     draw_text(canvas, text_font, x, y + baseline_font(text_font), 255, 255, 0, "AT 5:00", 0);
     y += height_font(text_font);
 
-    int current_time = 360;
+    int current_time = 90;
     char buf[10];
 
     while(current_time >= 0) {
