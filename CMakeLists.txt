@@ -96,7 +96,6 @@ target_link_libraries(mode-lib-io-test  PRIVATE
 
 add_executable(display-utils-test
     src/display-utils-test.c
-    src/display-utils.c
 )
 
 target_include_directories(display-utils-test PRIVATE
@@ -112,11 +111,3 @@ target_link_libraries(display-utils-test PRIVATE
     m
     rt
 )
-
-#target_link_directories(display-utils-test PRIVATE
-#    ${PROJECT_SOURCE_DIR}/../rpi-rgb-led-matrix/lib
-#)
-
-#target_link_libraries(display-utils-test PRIVATE
-#    ${RGBMATRIX_LIBRARIES}
-#)
