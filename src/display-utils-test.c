@@ -10,7 +10,14 @@ void formatTime(unsigned int seconds, char *buffer, size_t bufferSize)
     unsigned int minutes = seconds / 60;
     unsigned int remainingSeconds = seconds % 60;
 
-    snprintf(buffer, bufferSize, "%u:%02u", minutes, remainingSeconds);
+    if(minutes == 0)
+    {
+        snprintf(buffer, bufferSize, "%02u", remainingSeconds);
+    }
+    else
+    {
+        snprintf(buffer, bufferSize, "%u:%02u", minutes, remainingSeconds);
+    }
 }
 
 int main() {
@@ -56,32 +63,32 @@ int main() {
     }
 
     uint32_t c = 'X';
-    int w = character_width_font(clock_font, c) * 4;
-    int dw, dh;
-    led_canvas_get_size(canvas, &dw, &dh);
-    w = (dw - w) / 2;
-
+    int w, cw, tw;
+    int canvas_width, canvas_height;
     int x = 0;
     int y = 0;
 
+    led_canvas_get_size(canvas, &canvas_width, &canvas_height);
     led_canvas_fill(canvas, 0, 0, 0);
+    cw = character_width_font(clock_font, c);
 
-    draw_text(canvas, text_font, x, y + baseline_font(text_font), 255, 255, 0, "XXXXXXXXXXXXX", 0);
+    draw_text(canvas, text_font, x, y + baseline_font(text_font), 255, 255, 0, "CLASS FLAG UP", 0);
     y += height_font(text_font);
 
-    draw_text(canvas, text_font, x, y + baseline_font(text_font), 255, 255, 0, "XXXXXXXXXXXXX", 0);
+    draw_text(canvas, text_font, x, y + baseline_font(text_font), 255, 255, 0, "AT 5:00", 0);
     y += height_font(text_font);
 
-    x = w;
-    
     int cd = 360;
     char buf[10];
 
-    while(cd > 0) {
+    while(cd >= 0) {
      
         formatTime(cd, buf, sizeof(buf));
      
-        led_canvas_subfill(canvas, 0, y, dw, dh - y, 0, 0, 0);
+        tw = cw * strlen(buf);
+        x = (canvas_width - cw) / 2;
+
+        led_canvas_subfill(canvas, 0, y, canvas_width, canvas_height - y, 0, 0, 0);
 
         draw_text(canvas, clock_font, x, y + baseline_font(clock_font), 255, 0, 0, buf, 0);
 
