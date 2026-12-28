@@ -46,6 +46,12 @@ int main() {
         return 1;
     }
 
+    uint32_t c = 'X';
+    int w = character_width_font(clock_font, c) * 4;
+    int dw, dh;
+    led_canvas_get_size(canvas, &dw, &dh);
+    w = (dw - w) / 2;
+
     int x = 0;
     int y = 0;
 
@@ -57,7 +63,8 @@ int main() {
     draw_text(canvas, text_font, x, y + baseline_font(text_font), 255, 255, 0, "XXXXXXXXXXXXX", 0);
     y += height_font(text_font);
 
-    draw_text(canvas, clock_font, x, y + baseline_font(clock_font), 255, 0, 0, "12:34", 0);
+    x = w;
+    draw_text(canvas, clock_font, x, y + baseline_font(clock_font), 255, 0, 0, "6:00", 0);
 
     sleep(10);
 
