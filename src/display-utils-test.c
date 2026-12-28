@@ -1,8 +1,17 @@
-#include <display-utils.h>
+#include <led-matrix-c.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#include <math.h>
+
+void formatTime(unsigned int seconds, char *buffer, size_t bufferSize)
+{
+    unsigned int minutes = seconds / 60;
+    unsigned int remainingSeconds = seconds % 60;
+
+    snprintf(buffer, bufferSize, "%u:%02u", minutes, remainingSeconds);
+}
 
 int main() {
 
@@ -64,9 +73,23 @@ int main() {
     y += height_font(text_font);
 
     x = w;
-    draw_text(canvas, clock_font, x, y + baseline_font(clock_font), 255, 0, 0, "6:00", 0);
+    
+    int cd = 360;
+    char buf[10];
 
-    sleep(10);
+    while(cd > 0) {
+     
+        formatTime(cd, buf, sizeof(buf));
+     
+        led_canvas_subfill(canvas, 0, y, dw, dh - y, 0, 0, 0);
+
+        draw_text(canvas, clock_font, x, y + baseline_font(clock_font), 255, 0, 0, buf, 0);
+
+        sleep(1);
+
+        cd--;
+    
+    }
 
     led_canvas_clear(canvas);
 
